@@ -613,7 +613,7 @@
     .action-card,
     .relay-panel,
     .map-panel,
-    .hook-panel {
+    .finish-panel {
       border: 1px solid rgba(23, 32, 39, 0.1);
       border-radius: var(--radius);
       background: #fff;
@@ -698,7 +698,7 @@
     .action-card p,
     .relay-panel p,
     .map-panel p,
-    .hook-panel p {
+    .finish-panel p {
       color: var(--muted);
       line-height: 1.62;
       margin-bottom: 0;
@@ -905,19 +905,19 @@
       line-height: 1.45;
     }
 
-    .hook-grid {
+    .finish-grid {
       display: grid;
       grid-template-columns: minmax(0, 0.9fr) minmax(320px, 1fr);
       gap: 16px;
     }
 
-    .hook-visual {
+    .finish-visual {
       display: grid;
       gap: 10px;
       margin-top: 16px;
     }
 
-    .hook-step {
+    .finish-step {
       display: grid;
       grid-template-columns: 58px minmax(0, 1fr);
       gap: 12px;
@@ -928,7 +928,7 @@
       padding: 12px;
     }
 
-    .hook-step i {
+    .finish-step i {
       width: 44px;
       height: 44px;
       border-radius: 50%;
@@ -940,7 +940,7 @@
       font-weight: 850;
     }
 
-    .hook-step span {
+    .finish-step span {
       color: #43545f;
       line-height: 1.48;
     }
@@ -991,7 +991,7 @@
       .actions,
       .relay-stage,
       .map-layout,
-      .hook-grid {
+      .finish-grid {
         grid-template-columns: 1fr;
       }
 
@@ -1111,9 +1111,9 @@
         <a href="#problem">先看问题</a>
         <a href="#benefits">有什么用</a>
         <a href="#actions">它做什么</a>
-        <a href="#relay">怎么接力</a>
+        <a href="#relay">怎样接着做</a>
         <a href="#map">文件地图</a>
-        <a href="#hook">Hook</a>
+        <a href="#finish">怎样收尾</a>
       </nav>
     </div>
   </header>
@@ -1124,11 +1124,11 @@
         <p class="eyebrow">For people who have never used it</p>
         <h1>它把聊天里的共识，变成项目里的文件。</h1>
         <p class="lead">
-          不用先懂 repo、hook 或多 Agent。你只要记住一件事：project-flow-cy 给项目装上一套固定文件夹，让下一个 Agent 不靠猜，直接接着做。
+          project-flow-cy 给项目建立清晰的资料与任务入口：Agent 按索引读文档、核对实际结果，换会话也能接着做。
         </p>
         <div class="hero-actions">
           <a class="primary" href="#problem">看动画</a>
-          <a class="secondary" href="#actions">看两个动作</a>
+          <a class="secondary" href="#actions">看协作方式</a>
         </div>
         <div class="quick-idea">
           <div>
@@ -1141,7 +1141,7 @@
           </div>
           <div>
             <b>之后</b>
-            <span>下个 Agent 读文件，按交接继续。</span>
+            <span>后续会话按索引读文档，核对后继续。</span>
           </div>
         </div>
       </div>
@@ -1159,7 +1159,7 @@
         <div class="pulse"></div>
         <div class="machine">
           <b>project-flow-cy</b>
-          <span>分流、建骨架、写交接</span>
+          <span>接入、维护、按任务接续</span>
         </div>
         <div class="flow-line line-a"></div>
         <div class="flow-line line-b"></div>
@@ -1170,12 +1170,12 @@
             <span>目标、计划、进展、决策、踩坑</span>
           </div>
           <div class="file-card">
-            <b>docs/ · 子项目代码</b>
-            <span>文档集中，代码按模块归位</span>
+            <b>docs/ · content/</b>
+            <span>项目资料与实际内容分别归位</span>
           </div>
           <div class="file-card">
             <b>AGENTS.md · CLAUDE.md</b>
-            <span>两个工具共读的协作约定</span>
+            <span>两个工具共享的资料索引</span>
           </div>
         </div>
       </div>
@@ -1206,13 +1206,13 @@
         <article class="contrast-card">
           <h3>project-flow-cy 协作</h3>
           <div class="mini-files">
-            <div class="mini-file"><i>1</i><div><b>先读 charter / plan</b><span>知道目标和计划</span></div></div>
-            <div class="mini-file"><i>2</i><div><b>再读进展顶部</b><span>知道上一棒交接</span></div></div>
-            <div class="mini-file"><i>3</i><div><b>产出落 docs / src</b><span>结果不只留在聊天里</span></div></div>
+            <div class="mini-file"><i>1</i><div><b>先沿索引读依据</b><span>读取适用规范、需求与架构</span></div></div>
+            <div class="mini-file"><i>2</i><div><b>再找对应原任务</b><span>核对状态、实际产物与下一步</span></div></div>
+            <div class="mini-file"><i>3</i><div><b>实际内容落 content/</b><span>项目说明与任务记录同步维护</span></div></div>
           </div>
           <details>
             <summary>变化是什么</summary>
-            <p>Agent 不再问“上次做了什么”，而是打开固定文件接上。文件夹成了 Agent 之间的消息总线。</p>
+            <p>Agent 不再问“上次做了什么”，而是定位原任务和有效资料，核对后接续。</p>
           </details>
         </article>
       </div>
@@ -1230,17 +1230,17 @@
         <article class="benefit-card">
           <div class="benefit-icon"><div class="ring"></div></div>
           <h3>上下文不丢</h3>
-          <p>目标、计划、交接和产出路径都在文件里。换会话时，先读文件，不从头猜。</p>
+          <p>目标、计划、任务状态和产出路径都在文件里。换会话时，先读文件，再核对实际结果。</p>
         </article>
         <article class="benefit-card">
           <div class="benefit-icon"><div class="shield"></div></div>
           <h3>结果可核对</h3>
-          <p>先 plan 后 act，对照验收标准验证，最终回复前完成自检和交接。</p>
+          <p>按任务计划推进，对照验收标准验证，最终回复前更新受影响文档和任务状态。</p>
         </article>
         <article class="benefit-card">
           <div class="benefit-icon"><div class="handoff-icon"><span></span></div></div>
           <h3>协作不乱</h3>
-          <p>根级 `flow/` 管推进，根级 `docs/` 集中文档，代码留在对应子项目。每个东西都有家。</p>
+          <p>flow/ 管推进，docs/ 管项目资料，content/ 放真实内容、素材和生成文件；内部结构由具体项目决定。</p>
         </article>
       </div>
     </section>
@@ -1249,14 +1249,14 @@
       <div class="section-head">
         <div>
           <p class="eyebrow">What the skill does</p>
-          <h2>它只做两个动作：搭骨架，写交接。</h2>
+          <h2>接入结构，维护资料，接续任务。</h2>
         </div>
-        <p>边界越清楚，越容易理解。这个 skill 不替你做业务内容，它负责让项目变得“可接力”。</p>
+        <p>这个 skill 负责组织项目资料和任务入口，让后续会话能读文档、核对结果并继续工作。</p>
       </div>
       <div class="actions">
         <article class="action-card">
           <h3>A. 接入项目</h3>
-          <p>先判断单体、单仓多子项目或独立仓库，再为每个项目边界建立协作骨架。已有项目缺啥补啥。</p>
+          <p>判断项目边界，复用已有需求、架构和模块说明，再补齐协作结构与索引。</p>
           <div class="action-visual">
             <div class="folder-box">
               <div class="folder-icon"></div>
@@ -1265,25 +1265,27 @@
             <div class="chip-list">
               <span class="chip">flow/</span>
               <span class="chip">docs/</span>
+              <span class="chip">content/</span>
+              <span class="chip">.agents/skills/</span>
               <span class="chip">AGENTS.md</span>
               <span class="chip">CLAUDE.md</span>
-              <span class="chip">.hooks/</span>
-              <span class="chip">flow/规范/</span>
+              <span class="chip">工作流程.md</span>
+              <span class="chip">flow/rules/</span>
             </div>
           </div>
           <details>
             <summary>接入时具体做什么</summary>
-            <p>先判断项目边界和状态，列出将创建或修改的文件，等确认后再动手。单仓只铺一套根级控制层，各子项目只补局部入口；随后安装收工自检 hook、复制 6 份详规并跑自检。</p>
+            <p>说明边界与实际修改范围，创建或复用 content/ 和项目技能目录，不预置业务结构或空技能。需要兼容入口时优先整目录共享，已有专属内容则保留并逐技能链接；结构与客户端发现分别验证。英文骨架、中文资料；AGENTS 只放索引与索引规则。逐项核对基础资料、独立模块说明、接入记录与有效引用，旧路径按实际授权迁移。</p>
           </details>
         </article>
 
         <article class="action-card">
-          <h3>B. 写交接</h3>
-          <p>收工时在 `flow/进展.md` 顶部追加一条，让下一棒知道该从哪里接。</p>
+          <h3>B. 维护与接续</h3>
+          <p>原任务维护计划、状态、进展与验证，资料随真实变化更新；活动日志只保存任务链接和本轮增量。</p>
           <div class="action-visual">
             <div class="folder-box">
               <div class="folder-icon" style="background:#16806f;"></div>
-              <div><b>flow/进展.md</b><p>顶部一条 = 当前接力棒</p></div>
+              <div><b>flow/进展.md</b><p>先定位原任务，再核对实际状态</p></div>
             </div>
             <div class="chip-list">
               <span class="chip">做了什么</span>
@@ -1294,8 +1296,8 @@
             </div>
           </div>
           <details>
-            <summary>为什么不是新建一张卡</summary>
-            <p>一个 append 文件更容易回看历史，顶部就是最新接力棒。新建很多卡会散，覆盖快照会丢历史。</p>
+            <summary>任务记录如何保持一致</summary>
+            <p>每项持续任务有自己的稳定记录，接手续写原任务；当前状态可更新，关键过程和各轮证据保留。全局进展是活动摘要，不重复任务全文。</p>
           </details>
         </article>
       </div>
@@ -1305,27 +1307,27 @@
       <div class="section-head">
         <div>
           <p class="eyebrow">How relay works</p>
-          <h2>接力不是靠“记住”，而是靠“顶部那条进展”。</h2>
+          <h2>从对应任务的真实状态继续。</h2>
         </div>
-        <p>这张图是最重要的使用方式：上一棒写进展，下一棒读进展，再顺着路径打开真实产物。</p>
+        <p>当前会话更新原任务和相关资料，后续会话按索引读取，再核对实际产物、版本和验证结果。同一个 Agent 换会话也这样继续，不需要额外交接包或 Agent 间通信。</p>
       </div>
       <div class="relay-panel">
         <div class="relay-stage">
           <div class="agent-card">
-            <b>Claude Code</b>
-            <span>完成一棒：例如写出方案、改完代码、做完评审。</span>
+            <b>当前会话</b>
+            <span>完成本轮工作，更新原任务及受影响资料。</span>
           </div>
           <div>
             <div class="moving-dot"></div>
             <div class="log-card">
-              <b>flow/进展.md 顶部</b>
+              <b>flow/tasks/ 对应任务</b>
               <span>做了什么<br>为什么这么做<br>产出路径<br>下一步</span>
             </div>
             <div class="moving-dot"></div>
           </div>
           <div class="agent-card">
-            <b>Codex 或下个会话</b>
-            <span>先读顶部交接，再按路径打开 docs/src 继续做。</span>
+            <b>后续会话／其他 Agent</b>
+            <span>打开对应原任务，核对产物与上次结果，再继续下一步。</span>
           </div>
         </div>
       </div>
@@ -1345,30 +1347,30 @@
       </div>
     </section>
 
-    <section class="section" id="hook">
+    <section class="section" id="finish">
       <div class="section-head">
         <div>
-          <p class="eyebrow">Stop hook</p>
+          <p class="eyebrow">Finish the task</p>
           <h2>先完成收工检查，再把结果直接交给你。</h2>
         </div>
-        <p>Codex 在最终回复前主动自检；Claude Code 另有一次 Hook 提醒兜底。</p>
+        <p>不同 Agent 沿索引读取同一份工作流程，在最终回复前完成收尾。默认接入不安装 Stop Hook。</p>
       </div>
-      <div class="hook-grid">
-        <article class="hook-panel">
-          <h3>两端如何收工</h3>
-          <div class="hook-visual">
-            <div class="hook-step"><i>1</i><span>Agent 在最终回复前完成专项检查、文档和交接。</span></div>
-            <div class="hook-step"><i>2</i><span>Codex 直接展示结果，Stop 静默放行。</span></div>
-            <div class="hook-step"><i>3</i><span>Claude Code 保留一次提醒，同一回合再次停止就放行。</span></div>
+      <div class="finish-grid">
+        <article class="finish-panel">
+          <h3>按文档完成收尾</h3>
+          <div class="finish-visual">
+            <div class="finish-step"><i>1</i><span>沿 AGENTS 索引打开工作流程，读取适用的执行与收尾要求。</span></div>
+            <div class="finish-step"><i>2</i><span>完成本任务必要的检查，更新原任务、相关资料与受影响索引。</span></div>
+            <div class="finish-step"><i>3</i><span>直接展示结果、验证和剩余问题；后续会话按已有记录继续。</span></div>
           </div>
         </article>
-        <article class="hook-panel">
-          <h3>怎么让它可用</h3>
-          <p>skill 本身放到客户端扫描路径，收工约定写入项目入口。Codex 无需仅为本技能开启全局 hooks。</p>
-          <code class="code-path">ln -s /Users/cychenyue/Documents/cc-skills/project-flow-cy ~/.agents/skills/project-flow-cy</code>
+        <article class="finish-panel">
+          <h3>约定写在哪里</h3>
+          <p>AGENTS 只索引，具体要求在工作流程维护；完成情况由真实产物、必要验证和资料更新说明。文字约定依赖 Agent 实际读取并执行。</p>
+          <code class="code-path">AGENTS.md → flow/rules/工作流程.md → 原任务与相关资料</code>
           <details>
-            <summary>给懂工具的人看的细节</summary>
-            <p>Codex Stop 直接返回 `continue:true`，不检查版本或回合 ID，不追加收工续跑。Claude Code 按 `prompt_id` 首次返回 `decision:block`，同一回合后续放行。需要加载 Codex 项目 Hook 时遵循 trust 与批准要求，保留既有 command 和其他 handler。</p>
+            <summary>已有项目怎样更新</summary>
+            <p>先接好工作流程正文和索引，再定向移除确认属于旧技能的收工 Hook；保留项目自用 Hook、其他配置与历史。不通过结束事件再追加一轮提示。</p>
           </details>
         </article>
       </div>
@@ -1376,52 +1378,76 @@
   </main>
 
   <footer>
-    project-flow-cy · 让项目上下文落进文件，让 Agent 可以接力。
+    project-flow-cy · 让项目上下文落进文件，换会话也能接着做。
   </footer>
 
   <script>
     const mapData = {
       "flow/": {
-        tag: "控制层",
-        title: "项目怎么跑",
-        text: "目标、计划、进展、决策、任务卡和踩坑记录都在这里。它不放交付正文，只负责推进项目。",
-        use: "开工先读这里，收工也写回这里。",
-        avoid: "不要把最终方案、调研正文或代码塞进 flow/。",
-        example: "charter.md · plan.md · 进展.md · decisions.md · 踩坑记录.md · tasks/"
+            "tag": "控制层",
+            "title": "总体计划与任务分工",
+            "text": "总计划保存里程碑与任务链接，持续任务各自维护计划、进展和证据。",
+            "use": "定位项目目标和对应任务，记录跨任务决定与活动增量。",
+            "avoid": "方案与业务正文在 docs；每类当前信息维护一个来源。",
+            "example": "charter.md · plan.md · tasks/ · 进展.md · project.json"
       },
-      "docs/ · module/": {
-        tag: "内容层",
-        title: "项目做出什么",
-        text: "产品、架构、跨模块契约和统一说明集中在根级 docs/；代码、测试和构建配置留在对应子项目。进展日志只给真实路径。",
-        use: "做方案就写根级 docs/，写代码就进 frontend/、backend/ 等对应目录。",
-        avoid: "不要在每个子项目重复建立 flow/ 和完整 docs/。",
-        example: "docs/contracts/api.md · docs/modules/frontend/ · frontend/src/ · backend/src/"
+      "content/": {
+            "tag": "实际项目内容",
+            "title": "一个内容入口，内部由项目决定",
+            "text": "真实业务内容、配套素材、生成文件和相关子项目统一放在 content/，适用于代码、课程、设计和研究等项目。",
+            "use": "接入时创建或原样复用，并在接入记录与索引登记。",
+            "avoid": "不预置 src、assets、dist 等业务目录；升级时保留已有文件和历史。",
+            "example": "目录名 content；内部结构与文件名由具体项目决定"
+      },
+      ".agents/skills/": {
+            "tag": "项目专属能力",
+            "title": "一份项目技能，按客户端接入",
+            "text": "本项目可复用的方法保存在各自 SKILL.md，脚本与参考按需附带；不复制全局技能或项目事实。",
+            "use": "接入时创建或复用容器；原生读取优先，需要兼容时按范围使用整目录或逐技能链接。",
+            "avoid": "不覆盖已有专属内容；链接结构通过不等于客户端发现和调用已验证。",
+            "example": ".claude/skills → ../.agents/skills；有真实需求时才新增具体技能"
+      },
+      "docs/ · modules/": {
+            "tag": "项目资料",
+            "title": "需求、架构与模块依据",
+            "text": "需求和架构是基础资料，每个已识别模块一份独立说明，简单模块也独立。",
+            "use": "先复用已有资料，再补缺口，沿架构模块地图找到实际正文。",
+            "avoid": "架构保留全局关系，内部机制在各模块维护；已有代码邻近资料沿用。",
+            "example": "需求说明.md · 项目架构.md · modules/支付.md · test-specs/ · 经验总结.md"
       },
       "AGENTS.md / CLAUDE.md": {
-        tag: "入口合同",
-        title: "两个工具读同一份规则",
-        text: "根级入口放总体规则，子项目入口只补局部职责和命令；同目录 CLAUDE.md 都软链到 AGENTS.md。",
-        use: "新会话自动或主动读取，确保 Claude Code 和 Codex 不各说各话。",
-        avoid: "不要写临时进度和普通修复细节。",
-        example: "开工读 charter / plan / 进展顶部；收工写进展、决策和踩坑"
+            "tag": "索引入口",
+            "title": "索引及其治理规则",
+            "text": "只保存索引，以及索引如何组织、增删改和实际使用的规则；执行规范与知识在所属资料。",
+            "use": "先读适用协作规范，再按任务打开相关正文并核对状态。",
+            "avoid": "改名和退役同步引用；删除索引与删除文件分别处理。",
+            "example": "用途与读取条件 → 真实路径 → 适用正文"
+      },
+      "flow/tasks/": {
+            "tag": "任务接续",
+            "title": "一项持续任务，一份接续记录",
+            "text": "顶部维护状态、更新时间、负责人和下一步，正文保留计划、关键进展及验证依据。",
+            "use": "中断后先核对产物、版本和上次结果，再继续或有限重试。",
+            "avoid": "必要检查未完成标待验证；阻塞写清缺条件和下一步。",
+            "example": "目标与依据 · 计划与进展 · 验证与结果"
       },
       "flow/进展.md": {
-        tag: "接力棒",
-        title: "顶部一条就是下一棒",
-        text: "每个 Agent 收工时把这一棒写到最上面。下一棒先读顶部，再顺路径打开产物。",
-        use: "写做了什么、为什么、产出路径、问题解决、下一步。",
-        avoid: "不要复制大段正文，只带指针和增量。",
-        example: "产出: docs/specs/xxx.md；下一步: 对照方案实现 T02"
+            "tag": "活动摘要",
+            "title": "指向任务与本轮增量",
+            "text": "保留最近活动和历史线索，每项任务的当前状态仍以原任务为准。",
+            "use": "收尾给任务及证据路径，并展示同组事实的简短交接。",
+            "avoid": "六项交接只显示一份，正文与证据沿链接查阅。",
+            "example": "做了什么 · 为什么 · 怎么理解 · 产出 · 问题与解决 · 下一步"
       },
-      ".hooks/": {
-        tag: "收工机制",
-        title: "最终回复前完成自检",
-        text: "先完成文档、进展、决策和问题记录。Codex Stop 静默放行，Claude Code 保留单次续跑兜底。",
-        use: "初始化项目时复制脚本和两端配置。",
-        avoid: "保留其他 handler，不改全局 config，不要求仅为本技能开启 Codex hooks。",
-        example: ".hooks/stop-doccheck.sh · .claude/settings.json · .codex/hooks.json"
+      "flow/rules/工作流程.md": {
+            "tag": "共用执行规范",
+            "title": "沿索引读取，回复前完成收尾",
+            "text": "工作流程统一保存执行、检查、文档更新和结果展示要求；不同 Agent 使用同一份正文。",
+            "use": "开始任务时读执行准则；最终回复前按收尾章节完成本任务所需更新。",
+            "avoid": "不默认安装 Stop Hook；不能将文件存在或读过说明当作任务已完成。",
+            "example": "根／局部索引 → 收尾要求 → 任务、资料、证据 → 最终回复"
       }
-    };
+};
 
     function renderMapButtons() {
       const box = document.getElementById("mapButtons");
@@ -1444,7 +1470,7 @@
         <p>${data.text}</p>
         <div class="map-detail-grid">
           <div class="mini-rule"><b>什么时候用</b><span>${data.use}</span></div>
-          <div class="mini-rule"><b>不要做什么</b><span>${data.avoid}</span></div>
+          <div class="mini-rule"><b>维护要点</b><span>${data.avoid}</span></div>
         </div>
         <details open>
           <summary>例子</summary>

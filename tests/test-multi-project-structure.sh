@@ -1,60 +1,67 @@
 #!/usr/bin/env bash
 set -euo pipefail
-
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-
-command -v jq >/dev/null 2>&1 || {
-  echo "FAIL: jq is required" >&2
-  exit 1
-}
-
-require_file() {
-  local path="$1"
-  [ -f "$ROOT/$path" ] || {
-    echo "FAIL: missing $path" >&2
-    exit 1
-  }
-}
-
-require_text() {
-  local path="$1"
-  local text="$2"
-  grep -Fq "$text" "$ROOT/$path" || {
-    echo "FAIL: $path does not contain: $text" >&2
-    exit 1
-  }
-}
-
-require_file "references/多子项目结构.md"
-require_file "assets/templates/MODULE_AGENTS.md"
-require_file "evals/evals.json"
-require_file "tests/test-codex-stop-hook-e2e.sh"
-
-require_text "SKILL.md" "一个项目边界一个控制面"
-require_text "SKILL.md" "assets/templates/MODULE_AGENTS.md"
-require_text "SKILL.md" "最终回复"
-require_text "SKILL.md" 'Stop 直接返回 `continue:true`'
-require_text "references/初始化SOP.md" "不在子项目重复创建"
-require_text "references/hook机制.md" '`prompt_id`'
-require_text "references/hook机制.md" '{"continue":true}'
-require_text "assets/templates/AGENTS.md" "最终回复"
-require_text "references/文档维护SOP.md" "规则就近,文档集中"
-require_text "README.md" "单仓多子项目"
-
-if grep -R -n -E '5 份详规|5份详规|五份详规' \
-  "$ROOT/SKILL.md" "$ROOT/README.md" "$ROOT/references"; then
-  echo "FAIL: stale five-reference wording remains" >&2
-  exit 1
-fi
-
-jq -e '
-  .skill_name == "project-flow-cy" and
-  (.evals | length) >= 4 and
-  all(.evals[];
-    (.prompt | type == "string" and length > 0) and
-    (.expected_output | type == "string" and length > 0) and
-    (.expectations | type == "array" and length > 0)
-  )
-' "$ROOT/evals/evals.json" >/dev/null
-
-echo "PASS: multi-project structure rules and evals are consistent"
+python3 - "$ROOT" <<'PY'
+import ast
+import json
+from pathlib import Path
+import sys
+root=Path(sys.argv[1])
+spec=json.loads((root/'assets/flow-spec.json').read_text())
+assert spec['schema_version']==1
+assert spec['flow_version']
+assert len(spec['references'])==len(set(spec['references']))
+assert set(spec['references'])=={p.name for p in (root/'references').glob('*.md')}
+for name in spec.get('tools', []):
+    assert (root/name).is_file(),name
+for name in spec['references']:
+    assert (root/'references'/name).is_file(),name
+sources=[]
+directories=[]
+for item in spec.get('directories', []):
+    target=item['target']
+    assert not Path(target).is_absolute() and '..' not in Path(target).parts,target
+    assert all(part.isascii() for part in Path(target).parts),target
+    directories.append(target.rstrip('/'))
+assert len(directories)==len(set(directories))
+for item in spec['templates']:
+    name=item['source']
+    assert not Path(name).is_absolute() and '..' not in Path(name).parts,name
+    assert (root/'assets/templates'/name).is_file(),name
+    assert all(part.isascii() for part in Path(name).parts[:-1]),name
+    sources.append(name)
+assert len(sources)==len(set(sources))
+actual={p.relative_to(root/'assets/templates').as_posix()
+        for p in (root/'assets/templates').rglob('*') if p.is_file()}
+assert set(sources)==actual,(set(sources)^actual)
+record=json.loads((root/'assets/templates/flow/project.json').read_text())
+assert record['schema_version']==spec['schema_version']
+assert record['flow_version']==spec['flow_version']
+for role in spec['required_roles']:
+    target=record['documents'][role]
+    if target.rstrip('/') in directories:
+        continue  # Empty containers are created during setup, not filled with template files.
+    if target.startswith('flow/rules/'):
+        path=root/'references'/Path(target).name
+    else:
+        path=root/'assets/templates'/target
+    assert path.exists(),(role,path)
+active_targets={item['target'] for item in spec['templates'] if item['target']}
+retired_targets={item['target'] for item in spec.get('retired_templates', [])}
+assert not active_targets.intersection(retired_targets),'Retired resources cannot be installed by default'
+for target in retired_targets:
+    assert not (root/'assets/templates'/target).exists(),target
+assert not (root/'assets/templates/.hooks').exists(),'No default Hook directory'
+assert 'hook机制.md' not in spec['references'],'Retired Hook reference must not be deployed'
+evals=json.loads((root/'evals/evals.json').read_text())
+assert evals['skill_name']=='project-flow-cy'
+ids=[]
+for case in evals['evals']:
+    ids.append(case['id'])
+    for key in ('prompt','expected_output'):
+        assert isinstance(case[key],str) and case[key].strip()
+    assert case['expectations'] and all(isinstance(x,str) and x.strip() for x in case['expectations'])
+assert len(ids)==len(set(ids))
+ast.parse((root/'scripts/check_project.py').read_text())
+print(f'PASS: bundle inventory, registry, document-driven finish and {len(ids)} behavior case definitions')
+PY

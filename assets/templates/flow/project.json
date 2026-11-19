@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "flow_version": "2026-11-14.1",
+  "source": {
+    "skill": "project-flow-cy",
+    "revision": null
+  },
+  "documents": {
+    "content": "content/",
+    "project_skills": ".agents/skills/",
+    "workflow": "flow/rules/工作流程.md",
+    "maintenance": "flow/rules/文档维护SOP.md",
+    "requirements": "docs/需求说明.md",
+    "architecture": "docs/项目架构.md",
+    "index": "docs/README.md",
+    "tasks": "flow/tasks/",
+    "lessons": "docs/经验总结.md",
+    "tests": "docs/test-specs/README.md",
+    "code_standards": null,
+    "design": null
+  },
+  "modules": [],
+  "skill_entries": [],
+  "not_applicable": {},
+  "unresolved": [],
+  "upgrades": []
+}

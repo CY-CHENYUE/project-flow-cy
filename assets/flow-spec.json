@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "flow_version": "2026-11-14.1",
+  "references": [
+    "DESIGN维护SOP.md",
+    "初始化SOP.md",
+    "多子项目结构.md",
+    "工作流程.md",
+    "文档维护SOP.md",
+    "项目技能SOP.md"
+  ],
+  "required_roles": [
+    "content",
+    "project_skills",
+    "workflow",
+    "maintenance",
+    "requirements",
+    "architecture",
+    "index",
+    "tasks",
+    "lessons",
+    "tests"
+  ],
+  "templates": [
+    {
+      "source": "AGENTS.md",
+      "target": "AGENTS.md",
+      "when": "always",
+      "kind": "instance"
+    },
+    {
+      "source": "DESIGN.md",
+      "target": "DESIGN.md",
+      "when": "design",
+      "kind": "instance"
+    },
+    {
+      "source": "MODULE_AGENTS.md",
+      "target": null,
+      "when": "scoped-subproject",
+      "kind": "module-index"
+    },
+    {
+      "source": "docs/README.md",
+      "target": "docs/README.md",
+      "when": "always",
+      "kind": "instance"
+    },
+    {
+      "source": "docs/代码规范.md",
+      "target": "docs/代码规范.md",
+      "when": "code",
+      "kind": "instance"
+    },
+    {
+      "source": "docs/modules/TEMPLATE.md",
+      "target": null,
+      "when": "identified-module",
+      "kind": "module-document"
+    },
+    {
+      "source": "docs/test-specs/README.md",
+      "target": "docs/test-specs/README.md",
+      "when": "always",
+      "kind": "instance"
+    },
+    {
+      "source": "docs/test-runs/TEMPLATE.md",
+      "target": "docs/test-runs/TEMPLATE.md",
+      "when": "always",
+      "kind": "task-template"
+    },
+    {
+      "source": "docs/经验总结.md",
+      "target": "docs/经验总结.md",
+      "when": "always",
+      "kind": "instance"
+    },
+    {
+      "source": "docs/设计系统.md",
+      "target": "docs/设计系统.md",
+      "when": "design",
+      "kind": "instance"
+    },
+    {
+      "source": "docs/需求说明.md",
+      "target": "docs/需求说明.md",
+      "when": "always",
+      "kind": "instance"
+    },
+    {
+      "source": "docs/项目架构.md",
+      "target": "docs/项目架构.md",
+      "when": "always",
+      "kind": "instance"
+    },
+    {
+      "source": "flow/charter.md",
+      "target": "flow/charter.md",
+      "when": "always",
+      "kind": "instance"
+    },
+    {
+      "source": "flow/decisions.md",
+      "target": "flow/decisions.md",
+      "when": "always",
+      "kind": "instance"
+    },
+    {
+      "source": "flow/plan.md",
+      "target": "flow/plan.md",
+      "when": "always",
+      "kind": "instance"
+    },
+    {
+      "source": "flow/tasks/TEMPLATE.md",
+      "target": "flow/tasks/TEMPLATE.md",
+      "when": "always",
+      "kind": "task-template"
+    },
+    {
+      "source": "flow/project.json",
+      "target": "flow/project.json",
+      "when": "always",
+      "kind": "instance"
+    },
+    {
+      "source": "flow/踩坑记录.md",
+      "target": "flow/踩坑记录.md",
+      "when": "always",
+      "kind": "instance"
+    },
+    {
+      "source": "flow/进展.md",
+      "target": "flow/进展.md",
+      "when": "always",
+      "kind": "instance"
+    }
+  ],
+  "tools": [
+    "scripts/check_project.py"
+  ],
+  "registry": "flow/project.json",
+  "legacy_registry": "flow/接入.json",
+  "directories": [
+    {
+      "target": "content/",
+      "when": "always"
+    },
+    {
+      "target": ".agents/skills/",
+      "when": "always"
+    }
+  ],
+  "retired_templates": [
+    {
+      "target": ".hooks/stop-doccheck.sh",
+      "kind": "script"
+    },
+    {
+      "target": ".codex/hooks.json",
+      "kind": "shared-config"
+    },
+    {
+      "target": ".claude/settings.json",
+      "kind": "shared-config"
+    }
+  ]
+}

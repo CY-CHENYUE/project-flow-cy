@@ -17,7 +17,8 @@
 # Runtime output if someone runs the skill inside the skill repo by mistake
 /flow/
 /docs/
-/scripts/
+/scripts/*
+!/scripts/check_project.py
 /src/
 /AGENTS.md
 /CLAUDE.md
@@ -25,3 +26,4 @@
 /.hooks/
 /.claude/
 /.codex/
+/.agents/
